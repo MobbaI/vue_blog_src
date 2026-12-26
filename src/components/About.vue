@@ -1,7 +1,7 @@
 <template>
     <div class="about">
         <div class="about-image">
-            <img class="animate__animated animate__fadeIn" src="https://gitee.com/mobbai/image/raw/master/GM/about.jpg">
+            <img class="animate__animated animate__fadeIn" src="static/img/GM/about.jpg">
         </div>
     </div>
 </template>

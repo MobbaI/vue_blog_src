@@ -9,7 +9,9 @@
       :toolbarsFlag="settingMd.toolbarsFlag"
       :boxShadow="settingMd.boxShadow"
       :previewBackground="settingMd.previewBackground"
+      :codeStyle="settingMd.codeStyle"
     />
+    <!-- <div class="white" ref="white"></div> -->
     <div v-if="Loading" class="loading">
       <div class="loading-pic"></div>
       <span>Loading...</span>
@@ -23,7 +25,6 @@
 
 <script>
 import requestApi from '../api/requestApi'
-import mblogs from '../../public/static/js/blogs'
 import Singleblogtitle from './Singleblogtitle'
 
 export default {
@@ -41,6 +42,8 @@ export default {
         previewBackground: "#fff",
         navigation: false, // 默认展示目录
         toolbars: {},
+        // codeStyle: 'color-brewer'
+        codeStyle: 'vs'
       },
       mdContent: '',
       Loading: true,
@@ -51,11 +54,19 @@ export default {
         title: '',
         categories: '',
         abstract: ''
-      }
+      },
+      hNavigation: []
     };
   },
   mounted() {
+    this.$store.dispatch('blog_left_two_is_hidden', true)
     this.init()
+
+    // this.$refs.white.style.height = '250px'
+  },
+  beforeDestroy() {
+    this.$store.dispatch('blog_left_two_is_hidden', false)
+    this.$store.dispatch('get_md_navigation', [])
   },
   methods: {
     init() {
@@ -69,17 +80,36 @@ export default {
       requestApi.fetch(`static/md/${md}.md`).then(res => {
         this.Loading = false
         this.mdContent = res.data
+        this.$nextTick(() => {
+          this.get_navigation()
+          this.$store.dispatch('get_md_navigation', this.hNavigation)
+          this.$bus.$emit('get_navigation_now', this.hNavigation)
+        })
       }).catch(() => {
         this.Loading = false
         this.LoadingFailed = true
       })
     },
     get_blog_info(id) {
-      let blogs = mblogs.blogs
+      let blogs = this.$blogs
       let blog = blogs.find((b) => {
         if(b.id === id) return b
       })
       return blog
+    },
+    get_navigation() {
+      const h2 = document.querySelectorAll('.v-show-content')[0].querySelectorAll('h2, h3')
+      Object.values(h2).map(m => {
+        const a = m.querySelector('a')
+        const newId = 'heading-' + a.id   // 加字母前缀
+        a.id = newId                      // 同步改 DOM 里的真实 id
+        this.hNavigation.push({
+          h: m.tagName,
+          text: m.innerText,
+          // id: '#' + m.querySelector('a').id
+          id: '#' + newId
+        })
+      })
     }
   }
 }
@@ -100,25 +130,32 @@ export default {
     margin: 0 10px 50px;
     border: 0 solid #fff;
 
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-      margin: 20px 0 15px;
+    h2 {
       font-family: "Lato", "PingFang SC", "Microsoft YaHei", sans-serif;
-      // line-height: 1.5;
-      color: #222;
-      // background: #fff;
       border-bottom: #fff;
+
+      &:not(:first-of-type) {
+        margin-top: 50px;
+      }
     }
 
     p {
-      margin-bottom: 25px;
-      font-family: "Lato", "PingFang SC", "Microsoft YaHei", sans-serif;
-      color: #333;
-      font-size: 16px;
-      line-height: 2;
+      // font-family: "Lato", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+
+    code {
+      font-size: 100%;
+      line-height: 1.6;
+    }
+
+    .hljs {
+      background-color: #f6f8fa;
+      padding: 0;
+    }
+
+    pre {
+      border-radius: 5px;
     }
 
     @media screen and (max-width: 950px) {

@@ -11,7 +11,6 @@
 </template>
 
 <script>
-import mblogs from '../../public/static/js/blogs'
 
 export default {
     name: 'Category',
@@ -26,7 +25,7 @@ export default {
         }
     },
     mounted() {        
-        const ori_categories = mblogs.blogs.map(b => b.categories)
+        const ori_categories = this.$blogs.map(b => b.categories)
         this.categories = [...new Set(ori_categories)]
     }
 }

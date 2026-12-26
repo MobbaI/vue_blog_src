@@ -15,7 +15,6 @@
 </template>
 
 <script>
-import mblogs from '../../public/static/js/blogs'
 import Singleblogtitle from './Singleblogtitle';
 
 export default {
@@ -35,7 +34,7 @@ export default {
     },
     mounted() {        
         this.categoryName = this.$route.params.category
-        let blogs = mblogs.blogs
+        let blogs = this.$blogs
         this.categoryBlogs = blogs.filter((b) => {
             if(b.categories === this.categoryName) return b
         })

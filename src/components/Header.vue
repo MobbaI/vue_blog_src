@@ -17,10 +17,10 @@
             <br>
             <span>文档</span>
           </li>
-          <li class="menu-item menu-item-categories hvr-sink">
-            <i class="fa fa-question"></i>
+          <li class="menu-item menu-item-categories hvr-sink" @click="toTravel">
+            <i class="fa fa-globe"></i>
             <br>
-            <span>没做</span>
+            <span>游记</span>
           </li>
           <li class="menu-item menu-item-categories hvr-sink" @click="toMovie">
             <i class="fa fa-film"></i>
@@ -79,9 +79,19 @@ export default {
         path: '/blog'
       })
     },
+    toTravel() {
+      this.$router.push({
+        path: '/travel'
+      })
+    },
     toMovie() {
       this.$router.push({
         path: '/movie'
+      })
+    },
+    toPlog() {
+      this.$router.push({
+        path: '/plog'
       })
     },
     toAbout() {

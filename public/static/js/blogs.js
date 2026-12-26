@@ -1,4 +1,60 @@
-const blogs = [
+window.blogs = [
+    {
+        id: "Live",
+        data: "20240317",
+        title: "Live",
+        categories: "Y",
+        abstract: "🎵"
+    },
+    {
+        id: "To",
+        data: "20220511",
+        title: "To",
+        categories: "Y",
+        abstract: "🌈‍"
+    },
+    {
+        id: "PySide6Notes",
+        data: "20230707",
+        title: "PySide6笔记",
+        categories: "Python",
+        abstract: "PySide6相关的一些笔记，便于查找"
+    },
+    {
+        id: "VueStaticJs",
+        data: "20220107",
+        title: "Vue引入js文件而不被编译",
+        categories: "Vue.js",
+        abstract: "数据js文件可实时修改生效，无需再次编译"
+    },
+    {
+        id: "AppiumBasic",
+        data: "20220209",
+        title: "Appium配置和基本操作",
+        categories: "Python",
+        abstract: "App自动化测试工具Appium，基于Python的配置和基本操作"
+    },
+    {
+        id: "Decorator",
+        data: "20220124",
+        title: "Decorator",
+        categories: "Python",
+        abstract: "Python中的装饰器"
+    },
+    {
+        id: "FirstUnittest",
+        data: "20220119",
+        title: "初识unittest",
+        categories: "Python",
+        abstract: "初步学习unittest，知识点梳理"
+    },
+    {
+        id: "Pyinstaller",
+        data: "20211231",
+        title: "Pyinstaller打包",
+        categories: "Python",
+        abstract: "Python脚本通过pyinstaller打包，使其不依赖python环境"
+    },
     {
         id: "UbuntuFTP",
         data: "20211218",
@@ -78,6 +134,6 @@ const blogs = [
     }
 ]
 
-export default {
-    blogs
-}
+// export default {
+//     blogs
+// }

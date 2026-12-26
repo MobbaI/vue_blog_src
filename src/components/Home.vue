@@ -1,6 +1,6 @@
 <template>
     <div class="home">
-        <img class="animate__animated animate__fadeIn" src="https://gitee.com/mobbai/image/raw/master/GM/1.jpg">
+        <img class="animate__animated animate__fadeIn" src="static/img/GM/1.jpg">
     </div>
 </template>
 

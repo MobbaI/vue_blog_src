@@ -8,6 +8,7 @@ import Overview from '../components/Overview'
 import Category from '../components/Category'
 import Singlecategory from "../components/Singlecategory"
 import Archive from "../components/Archive"
+import Travel from '../components/Travel'
 
 const router = new VueRouter({
     // mode: 'history',
@@ -63,6 +64,13 @@ const router = new VueRouter({
                     }
                 }
             ]
+        },
+        {
+            path: '/travel',
+            component: Travel,
+            meta: {
+                title: '游记 | MobbaI'
+            }
         },
         {
             path: '/movie',

@@ -21,7 +21,7 @@
                     </li>
                 </ul>
             </div>
-            <div class="left-two">
+            <div v-if="!$store.state.blogLeftTwoIsHidden" class="left-two">
                 <div class="left-pic">
                     <img src="static/img/blog_pic.jpg">
                 </div>
@@ -42,6 +42,14 @@
                     </a>
                 </div>
             </div>
+            <div v-if="$store.state.blogLeftTwoIsHidden" :class="{'left-three': true, 'left-three-top': $store.state.scrollTop >= 277}">
+                <div class="content">本文目录</div>
+                <div class="navigation-box">
+                    <div :class="{'navigation': true, 'skyblue': navigation_now == h.text}" v-for="(h, index) in $store.state.navigation" :key="index" @click="toA(h.id)">
+                        <div :class="h.h">{{h.text}}</div>
+                    </div>
+                </div>
+            </div>
         </div>
         <ul :class="{'tabs': true, 'tabs-short': $store.state.scrollTop > 0}">
             <li class="tab" @click="showTab">
@@ -57,7 +65,6 @@
 </template>
 
 <script>
-import mblogs from '../../public/static/js/blogs'
 
 export default {
     name: 'Blog',
@@ -65,7 +72,10 @@ export default {
         return {
             blogCount: null,
             blogCategoryCount: null,
-            blogTabActived: null
+            blogTabActived: null,
+
+            navigation_top: [],
+            navigation_now: ''
         }
     },
     watch: {
@@ -93,12 +103,44 @@ export default {
             }else {
                 abc.style.display = 'none'
             }
+        },
+        toA(id) {
+            // document.querySelector(id).scrollIntoView(true)
+            const a_top = document.querySelector(id).offsetTop
+            window.scrollTo(0, a_top + 250)            
+        },
+        get_navigation_now(hNavigation) {
+
+            setTimeout(() => {
+
+                this.navigation_top = hNavigation.map(n => {
+                    return {
+                        text: n.text,
+                        top: document.querySelector(n.id).offsetTop + 250
+                    }
+                })
+
+                this.dodo()
+
+            }, 500)
+        },
+        dodo() {
+            this.navigation_top.forEach(n => {
+                if(this.$store.state.scrollTop >= n.top) this.navigation_now = n.text
+            })
+            if(this.$store.state.scrollTop < 281) this.navigation_now = ''
         }
     },
     mounted() {
-        const blogs = mblogs.blogs
+        const blogs = this.$blogs
         this.blogCount = blogs.length
         this.blogCategoryCount = [...new Set(blogs.map(b => b.categories))].length
+
+        this.$bus.$on('get_navigation_now', hNavigation => {
+            this.get_navigation_now(hNavigation)
+        })
+
+        window.addEventListener('scroll', this.dodo)
     }
 }
 </script>
@@ -198,6 +240,63 @@ export default {
                 }
             }
         }
+
+        .left-three {
+            // border-right: 1px solid rgba(34, 34, 34, 0.1);
+            // margin-top: 30px;
+            // // border-radius: 0 0 10px 10px;
+            // max-height: 500px;
+            // overflow: auto;
+            // padding: 0 20px;
+
+            .content {
+                // color: skyblue;
+                margin-top: 30px;
+                color: #24292e;
+                font-weight: bold;
+                position: relative;
+                top: -5px;
+                left: 25px;
+            }
+
+            .navigation-box {
+                border-right: 1px solid rgba(34, 34, 34, 0.1);
+                // margin-top: 30px;
+                max-height: 500px;
+                overflow: auto;
+                padding: 0 20px;
+
+                .navigation {
+    
+                    .H2 {
+    
+                        &:hover {
+                            cursor: pointer;
+                            color: blueviolet;
+                        }
+                    }
+                    
+                    .H3 {
+                        margin-left: 10px;
+    
+                        &:hover {
+                            cursor: pointer;
+                            color: blueviolet;
+                        }
+                    }
+                }
+
+                .skyblue {
+                    // color: skyblue;
+                }
+            }
+        }
+
+        .left-three-top {
+            position: fixed;
+            top: 35px;
+            width: 230px;
+        }
     }
 
     .tabs {
@@ -245,6 +344,10 @@ export default {
 
             .md-list {
                 height: 220px;
+            }
+
+            .left-three {
+                display: none;
             }
         }
         .tabs {

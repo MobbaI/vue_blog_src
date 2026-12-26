@@ -2,9 +2,7 @@
   <div id="app">
     <Header />
     <div class="home-main">
-      <div class="main-left"></div>
-        <router-view></router-view>
-      <div class="main-right"></div>
+      <router-view></router-view>
     </div>
     <!-- <Blogshow /> -->
   </div>
@@ -50,15 +48,15 @@ a {
     // margin: 0 auto;
   // }
 // }
-body {
-  &::-webkit-scrollbar {
+// body {
+  // &::-webkit-scrollbar {
   // display: none;
-  }
-}
+//   }
+// }
 
 .home-main {
   width: 1100px;
-  // min-width: 350px;
+  min-width: 300px;
   margin: 0 auto;
 }
 

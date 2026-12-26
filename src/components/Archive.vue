@@ -15,7 +15,6 @@
 </template>
 
 <script>
-import mblogs from '../../public/static/js/blogs';
 
 export default {
     name: 'Archive',
@@ -33,7 +32,7 @@ export default {
         }
     },
     mounted() {        
-        this.blogs = mblogs.blogs.sort((a, b) => b['data'] - a['data'])
+        this.blogs = this.$blogs
         this.blogYears = [...new Set(this.blogs.map(m => m.data.slice(0, 4)))]
         this.blogYears.forEach(y => {
             let tempList = this.blogs.filter(b => {

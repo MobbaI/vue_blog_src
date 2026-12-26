@@ -17,7 +17,6 @@
 
 <script>
 import Singleblogtitle from './Singleblogtitle'
-import mblogs from '../../public/static/js/blogs'
 
 export default {
     name: 'Overview',
@@ -44,7 +43,7 @@ export default {
         }
     },
     mounted() {
-        this.blogs = mblogs.blogs.sort((a, b) => b['data'] - a['data'])
+        this.blogs = this.$blogs
     }
 }
 </script>
