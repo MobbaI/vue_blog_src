@@ -8,8 +8,10 @@ import store from './store'
 import animated from 'animate.css'
 import echarts from 'echarts'
 import china from 'echarts/map/json/china.json'
+import chinaCities from 'echarts/map/json/china-cities.json'
 
 echarts.registerMap('china', china)
+echarts.registerMap('china-cities', chinaCities)
 
 Vue.config.productionTip = false
 
